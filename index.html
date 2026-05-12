@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Executive QA View is a static, offline quality dashboard demo with fictional data and deterministic AI-style insights."
+    />
+    <title>Executive QA View</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script src="./src/main.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Workspace navigation">
+        <div class="brand-block">
+          <span class="brand-mark" aria-hidden="true">EQ</span>
+          <div>
+            <p class="eyebrow">Quality cockpit</p>
+            <h1>Executive QA View</h1>
+          </div>
+        </div>
+
+        <nav class="nav-stack" aria-label="Dashboard sections">
+          <a href="#overview" aria-current="page">Overview</a>
+          <a href="#risks">Risk queue</a>
+          <a href="#insight">AI Insight</a>
+        </nav>
+
+        <div class="rail-note">
+          <span class="status-dot"></span>
+          <span>Offline demo, fictional data, no external APIs.</span>
+        </div>
+      </aside>
+
+      <main class="workspace" id="overview">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Executive status</p>
+            <h2>Quality signal across active delivery streams</h2>
+          </div>
+          <button class="button primary" id="copy-summary" type="button">Copy summary</button>
+        </header>
+
+        <section class="filter-panel" aria-label="Quality filters">
+          <label>
+            <span>Sprint</span>
+            <select id="filter-sprint"></select>
+          </label>
+          <label>
+            <span>Project</span>
+            <select id="filter-project"></select>
+          </label>
+          <label>
+            <span>Criticality</span>
+            <select id="filter-criticality"></select>
+          </label>
+        </section>
+
+        <section class="metrics-grid" aria-label="Quality KPIs">
+          <button class="metric-card" type="button" data-metric="passRate">
+            <span class="metric-label">Pass rate</span>
+            <strong id="kpi-pass-rate">--</strong>
+            <span class="metric-hint">Automated checks passed</span>
+          </button>
+          <button class="metric-card" type="button" data-metric="flakyTests">
+            <span class="metric-label">Flaky tests</span>
+            <strong id="kpi-flaky-tests">--</strong>
+            <span class="metric-hint">Unstable tests in scope</span>
+          </button>
+          <button class="metric-card" type="button" data-metric="meanTimeToDetect">
+            <span class="metric-label">Mean time to detect</span>
+            <strong id="kpi-mttd">--</strong>
+            <span class="metric-hint">Average detection window</span>
+          </button>
+          <button class="metric-card" type="button" data-metric="escapedDefects">
+            <span class="metric-label">Escaped defects</span>
+            <strong id="kpi-escaped">--</strong>
+            <span class="metric-hint">Found after planned gate</span>
+          </button>
+          <button class="metric-card" type="button" data-metric="accessibilityScore">
+            <span class="metric-label">Accessibility score</span>
+            <strong id="kpi-a11y">--</strong>
+            <span class="metric-hint">Weighted WCAG readiness</span>
+          </button>
+          <button class="metric-card" type="button" data-metric="apiContractHealth">
+            <span class="metric-label">API contract health</span>
+            <strong id="kpi-contract">--</strong>
+            <span class="metric-hint">Provider and consumer checks</span>
+          </button>
+        </section>
+
+        <section class="operational-grid">
+          <article class="quality-map" aria-labelledby="quality-map-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Filtered scope</p>
+                <h3 id="quality-map-title">Quality posture</h3>
+              </div>
+              <span id="record-count" class="count-pill">0 runs</span>
+            </div>
+            <div class="posture-bars" id="posture-bars"></div>
+          </article>
+
+          <article class="risk-panel" id="risks" aria-labelledby="risk-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Prioritized queue</p>
+                <h3 id="risk-title">Release risks</h3>
+              </div>
+              <span id="risk-count" class="count-pill">0 risks</span>
+            </div>
+            <div class="risk-list" id="risk-list"></div>
+          </article>
+        </section>
+      </main>
+
+      <aside class="inspector" id="insight" aria-label="AI Insight inspector">
+        <div class="inspector-header">
+          <p class="eyebrow">AI Insight</p>
+          <h2>Gemini-style local analysis</h2>
+          <p>
+            Deterministic rules summarize the filtered data. This demo does not call Gemini or
+            any external service.
+          </p>
+        </div>
+
+        <div class="insight-box" aria-live="polite">
+          <span class="insight-label">Generated insight</span>
+          <p id="ai-insight">Loading local quality data...</p>
+        </div>
+
+        <div class="detail-box">
+          <span class="insight-label">Selected KPI</span>
+          <p id="metric-detail">Select a KPI to inspect how it contributes to the executive summary.</p>
+        </div>
+
+        <label class="fallback-box" id="fallback-box">
+          <span>Manual copy fallback</span>
+          <textarea id="summary-output" rows="8" readonly></textarea>
+        </label>
+
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </body>
+</html>
