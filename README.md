@@ -1,5 +1,19 @@
 # Executive QA View
 
+> **⚠️ MOCK DATA / DADOS FICTÍCIOS:** todos os números, projetos, riscos e KPIs exibidos são
+> **dados de demonstração (mock)** gerados a partir de `data/quality-mock-data.json`. Nada aqui é
+> métrica real de produção, de cliente ou de empresa. O "AI Insight" é um gerador determinístico
+> local por regras — **não** é uma chamada real a Gemini/IA, e não há API key nem rede envolvidas.
+
+## Status (17/12/2026)
+
+- Boilerplate de portfólio, estático e offline (HTML/CSS/JS vanilla, sem build/backend).
+- Demo local: `python -m http.server 8000` e abrir `http://localhost:8000` (ver *How To Run*).
+- Licença MIT presente na raiz (`LICENSE`).
+- **Sem testes automatizados e sem CI ainda** — pendência conhecida; validação atual é manual
+  abrindo a demo. Não trate os KPIs da tela como evidência de qualidade de um sistema real:
+  eles só demonstram o layout/cálculo sobre o mock.
+
 Executive QA View is a compact, static dashboard for explaining quality posture to engineering
 leaders without exposing production data. It demonstrates how a QA Pleno / SDET can combine
 automation metrics, risk triage, accessibility checks, API contract health, and AI-assisted
